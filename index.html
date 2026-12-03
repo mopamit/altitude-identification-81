@@ -1,16 +1,29 @@
 <!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>זיהוי גובה במשולש</title><style>
 @font-face{font-family:SimplerPro;src:url('assets/fonts/SimplerPro-Regular.woff2')}@font-face{font-family:SimplerPro;src:url('assets/fonts/SimplerPro-Semibold.woff2');font-weight:600}@font-face{font-family:SimplerPro;src:url('assets/fonts/SimplerPro-Bold.woff2');font-weight:700}
-:root{--blue:#17365e;--green:#6db580;--burg:#832058;--red:#c94747;--line:#74869a;--bg:#faf9f5;--border:#e8e4dc}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:SimplerPro,Arial;color:var(--blue);padding:18px}.app{max-width:1200px;margin:auto}.top{display:grid;grid-template-columns:180px 1fr 180px;direction:ltr;align-items:center;min-height:68px;margin-bottom:16px}.logo{height:44px;justify-self:start}.title{direction:rtl;text-align:center;color:var(--burg);font-size:31px;font-weight:700}.reset{justify-self:end;border:1px solid #d7dde2;background:#fff;color:var(--blue);padding:10px 20px;border-radius:12px;font:600 16px SimplerPro;cursor:pointer}.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:22px;direction:ltr}.card{background:#fff;border:1px solid var(--border);border-radius:22px;box-shadow:0 3px 14px #17365e0f}.board{padding:14px;min-height:620px;position:relative}.panel{padding:25px 23px;direction:rtl}.panel h2{margin:0 0 12px;color:var(--burg);font-size:28px}.panel p{color:var(--burg);font-size:18px;line-height:1.55;margin:0 0 18px}.task{background:#f8faf7;border:1px solid #dfe8df;border-radius:15px;padding:15px 16px;font-size:19px;line-height:1.5;margin-bottom:14px}.task b{color:var(--burg)}.progress{font-size:21px;font-weight:700;margin-bottom:10px}.streak{color:var(--burg);font-size:18px;font-weight:600;margin:0 0 10px}.reminder{display:none;background:#f9f5e9;border:1px solid #e7b976;border-radius:12px;padding:12px;margin-bottom:12px;font-size:17px;line-height:1.5}.reminder.show{display:block}.feedback.bad{box-shadow:0 0 0 2px #efc3c3}.finish{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:520px;text-align:center;gap:16px;color:var(--blue)}.finish h2{font-size:38px;color:var(--burg);margin:0}.finish p{font-size:26px;margin:0}.finish button{font:600 21px SimplerPro;border:0;border-radius:14px;padding:12px 24px;color:white;background:var(--blue);cursor:pointer}.finish .again{background:var(--green)}.bar{height:8px;background:#eef1f2;border-radius:10px;overflow:hidden;margin-bottom:18px}.bar>i{display:block;height:100%;background:var(--green);width:0}.feedback{min-height:70px;border-radius:14px;padding:13px 15px;font-size:17px;line-height:1.45;background:#f7f8fa;border:1px solid #e0e5e8}.feedback.good{background:#f2faf4;border-color:#b9ddc2;color:#285d36}.feedback.bad{background:#fff6f6;border-color:#efc3c3;color:#8c3030}.next{width:100%;margin-top:12px;border:0;background:var(--blue);color:#fff;border-radius:12px;padding:12px;font:600 17px SimplerPro;cursor:pointer;display:none}.hint{margin-top:18px;font-size:15px;line-height:1.5;color:#657486}.hint strong{color:var(--blue)}svg{width:100%;height:580px;display:block;overflow:visible}.tri{fill:none;stroke:var(--line);stroke-width:2.5;stroke-linejoin:round}.extension{stroke:var(--line);stroke-width:2;stroke-dasharray:7 7;opacity:.55}.candidate{stroke-width:5;stroke-linecap:round;cursor:pointer;transition:.15s}.candidate:hover{stroke-width:7;filter:brightness(.88)}.candidate.wrong{stroke:var(--red)!important}.candidate.correct{stroke:var(--green)!important;stroke-width:7}.hitline{stroke:transparent;stroke-width:22;cursor:pointer}.endpoint{stroke:#fff;stroke-width:2}.vertex{fill:#fff;stroke:var(--burg);stroke-width:3}.vlab{font-size:19px;font-weight:700;fill:var(--blue);text-anchor:middle}.rightMark{fill:none;stroke:var(--burg);stroke-width:2.5}.foot{fill:var(--green)}.angleMark{fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.toolrow{display:flex;gap:8px;margin:0 0 15px}.toolbtn{border:1px solid #c8d3de;border-radius:12px;background:#fff;color:var(--blue);font:600 17px SimplerPro;padding:10px 14px;cursor:pointer}.toolbtn[aria-pressed="true"]{background:#edf5f0;border-color:var(--green)}.protractor{touch-action:none;cursor:grab}.protractor.dragging{cursor:grabbing}.protractor .face{fill:#e7b97636;stroke:#832058;stroke-width:2}.protractor .base{stroke:#832058;stroke-width:2}.protractor .tick{stroke:#17365e;stroke-width:1.5}.protractor .number{fill:#17365e;font:600 13px SimplerPro;text-anchor:middle;dominant-baseline:middle;pointer-events:none}.protractor .hub{fill:white;stroke:#832058;stroke-width:2}.protractor .handle{fill:#832058;stroke:white;stroke-width:3;cursor:alias}.protractor .rotateStem{stroke:#832058;stroke-width:2;stroke-dasharray:4 3}.protractor .hit{fill:transparent;stroke:none}
-@media(max-width:820px){body{padding:10px}.top{grid-template-columns:100px 1fr 100px}.logo{height:32px}.title{font-size:23px}.reset{font-size:14px;padding:8px 10px}.layout{display:flex;flex-direction:column}.board{order:1;min-height:0}.panel{order:2}.panel h2{font-size:24px}svg{height:auto;aspect-ratio:7/5}}
-</style></head><body><div class="app"><header class="top"><img class="logo" src="assets/prisming-logo.png"><div class="title">זיהוי גובה במשולש</div><button class="reset" id="reset">התחלה מחדש</button></header><main class="layout"><section class="card board"><svg id="svg" viewBox="0 0 760 560" aria-label="תרגיל זיהוי גובה"></svg></section><aside class="card panel"><h2>איזה קו הוא הגובה?</h2><p>בכל סרטוט מופיעים כמה קווים אפשריים. לחצו על הקו שהוא <b>הגובה</b> המבוקש.</p><div class="progress" id="progress"></div><div class="bar"><i id="bar"></i></div><div class="streak" id="streak">🔥 רצף תשובות נכונות: 0</div><div class="task" id="task"></div><div class="toolrow"><button class="toolbtn" id="protractorToggle" type="button" aria-pressed="false">הציגו מד זווית</button></div><div class="toolrow"><button class="toolbtn" id="reminderBtn" type="button" aria-expanded="false">תזכורת: מהו גובה?</button><button class="toolbtn" id="hintBtn" type="button" aria-expanded="false">רמז</button></div><div class="reminder" id="reminder">גובה במשולש הוא קטע היוצא מקודקוד ומאונך לצלע שמולו או להמשכה.</div><div class="reminder" id="hint">בדקו מאיזה קודקוד הקו יוצא, ואז הציבו את מד הזווית בנקודת המפגש שלו עם הצלע שמולו או עם המשכה. האם מתקבלות 90°?</div><div class="feedback" id="feedback" role="status" aria-live="polite">בחרו את הקו המתאים.</div><button class="next" id="next">לתרגיל הבא</button></aside></main></div><script>
-const svg=document.getElementById('svg'), taskEl=document.getElementById('task'),fb=document.getElementById('feedback'),next=document.getElementById('next'),prog=document.getElementById('progress'),bar=document.getElementById('bar');
+:root{--blue:#17365e;--green:#6db580;--burg:#832058;--mustard:#e7b976;--red:#c94747;--line:#74869a;--bg:#faf9f5;--border:#e8e4dc}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:SimplerPro,Arial;color:var(--blue);padding:18px}.app{max-width:1200px;margin:auto}.top{display:grid;grid-template-columns:180px 1fr 180px;direction:ltr;align-items:center;min-height:68px;margin-bottom:16px}.logo{height:44px;justify-self:start}.title{direction:rtl;text-align:center;color:var(--burg);font-size:31px;font-weight:700}.reset{justify-self:end;border:1px solid #d7dde2;background:#fff;color:var(--blue);padding:10px 20px;border-radius:12px;font:600 16px SimplerPro;cursor:pointer}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px;direction:ltr}.card{background:#fff;border:1px solid var(--border);border-radius:22px;box-shadow:0 3px 14px #17365e0f}.board{padding:14px;min-height:620px;position:relative}.panel{padding:22px 21px;direction:rtl}.panel h2{margin:0 0 8px;color:var(--burg);font-size:28px}.panel p{color:var(--burg);font-size:17px;line-height:1.5;margin:0 0 14px}
+/* לוח התקדמות */
+.score{background:#f6f8fb;border:1px solid #dfe6ee;border-radius:16px;padding:12px 13px;margin-bottom:14px}.scoreTop{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:11px}.chip{display:flex;align-items:center;gap:9px;min-width:0;background:#fff;border:1px solid #e1e7ee;border-radius:13px;padding:7px 9px}.chip img{width:32px;height:32px;flex:none}.chip .lbl{display:block;font-size:14px;color:#5d6d80;line-height:1.1}.chip .val{display:block;font-size:22px;font-weight:700;line-height:1.25;white-space:nowrap}.chip.streak .val{color:var(--burg)}.chip .val small{font-size:16px;font-weight:600;color:#4d5f73}.level{font-size:14px;font-weight:600;background:#fff;border:1px solid #d7dde2;border-radius:20px;padding:3px 10px;white-space:nowrap}
+.dots{display:flex;gap:5px;justify-content:space-between;margin-bottom:8px}.dot{flex:1;height:16px;border-radius:9px;background:#e6eaee;border:2px solid transparent}.dot.first{background:var(--green)}.dot.second{background:var(--mustard)}.dot.miss{background:#e5a3a3}.dot.now{background:#fff;border-color:var(--blue)}.scoreLine{font-size:15px;color:#4d5f73}.legend{font-size:13px;color:#6b7a8a;margin-top:3px}.legend i{display:inline-block;width:10px;height:10px;border-radius:5px;margin:0 2px 0 4px;vertical-align:-1px}
+.task{background:#f8faf7;border:1px solid #dfe8df;border-radius:15px;padding:14px 16px;font-size:19px;line-height:1.5;margin-bottom:12px}.task b{color:var(--burg)}.nw{white-space:nowrap}
+.feedback{min-height:64px;border-radius:14px;padding:13px 15px;font-size:18px;line-height:1.45;background:#f7f8fa;border:1px solid #e0e5e8}.feedback.good{background:#f2faf4;border-color:#b9ddc2;color:#285d36;font-weight:600}.feedback.bad{background:#fff3f3;border-color:#e9b4b4;color:#8c3030;font-weight:600;box-shadow:0 0 0 3px #f6dada}
+.next{width:100%;margin-top:12px;border:0;background:var(--blue);color:#fff;border-radius:12px;padding:12px;font:600 18px SimplerPro;cursor:pointer;display:none}
+.toolrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 0}.toolrow #protractorToggle{grid-column:1/-1;justify-content:center}.toolbtn{display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;border:1px solid #c8d3de;border-radius:12px;background:#fff;color:var(--blue);font:600 16px SimplerPro;padding:7px 12px;cursor:pointer}.toolbtn img{width:26px;height:26px}.toolbtn[aria-pressed="true"],.toolbtn[aria-expanded="true"]{background:#edf5f0;border-color:var(--green)}button:focus-visible,input:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
+.reminder{display:none;background:#f9f5e9;border:1px solid var(--mustard);border-radius:12px;padding:12px;margin-top:10px;font-size:16px;line-height:1.55}.reminder.show{display:block}
+.finish{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:540px;text-align:center;gap:14px;color:var(--blue);direction:rtl}.finish .trophy{width:110px;height:110px}.finish h2{font-size:38px;color:var(--burg);margin:0}.finish p{font-size:25px;margin:0}.finish .grade{font-size:30px;font-weight:700;color:#3f8a55}.finish .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:6px}.finish button{font:600 21px SimplerPro;border:0;border-radius:14px;padding:12px 24px;color:white;background:var(--blue);cursor:pointer}.finish .again{background:var(--green)}.finish label{font-size:18px;display:flex;gap:8px;align-items:center}.finish input{font:400 18px SimplerPro;border:1px solid #c8d3de;border-radius:10px;padding:8px 12px;width:220px}
+svg{width:100%;height:580px;display:block;overflow:visible}.tri{fill:none;stroke:var(--line);stroke-width:2.5;stroke-linejoin:round}.triRight{fill:none;stroke:var(--line);stroke-width:2}.extension{stroke:var(--line);stroke-width:2;stroke-dasharray:7 7;opacity:.55}.candidate{stroke-width:5;stroke-linecap:round;cursor:pointer;transition:.15s}.candidate:hover{stroke-width:7;filter:brightness(.88)}.candidate.wrong{stroke:var(--red)!important}.candidate.correct{stroke:var(--green)!important;stroke-width:7}.hitline{stroke:transparent;stroke-width:22;cursor:pointer}.endpoint{stroke:#fff;stroke-width:2}.vertex{fill:#fff;stroke:var(--burg);stroke-width:3}.vlab{font-size:19px;font-weight:700;fill:var(--blue);text-anchor:middle}.angleMark{fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.protractor{touch-action:none;cursor:grab}.protractor.dragging{cursor:grabbing}.protractor .face{fill:#e7b97636;stroke:#832058;stroke-width:2}.protractor .base{stroke:#832058;stroke-width:2}.protractor .tick{stroke:#17365e;stroke-width:1.5}.protractor .number{fill:#17365e;font:600 13px SimplerPro;text-anchor:middle;dominant-baseline:middle;pointer-events:none}.protractor .hub{fill:white;stroke:#832058;stroke-width:2}.protractor .handle{fill:#832058;stroke:white;stroke-width:3;cursor:alias}.protractor .rotateStem{stroke:#832058;stroke-width:2;stroke-dasharray:4 3}.protractor .hit{fill:transparent;stroke:none}
+@media(max-width:820px){body{padding:10px}.top{grid-template-columns:100px 1fr 100px}.logo{height:32px}.title{font-size:23px}.reset{font-size:14px;padding:8px 10px}.layout{display:flex;flex-direction:column}.board{order:1;min-height:0}.panel{order:2}.panel h2{font-size:24px}svg{height:auto;aspect-ratio:7/5}.finish{min-height:420px}.finish h2{font-size:30px}.finish p{font-size:20px}}
+</style></head><body><div class="app"><header class="top"><img class="logo" src="assets/prisming-logo.png" alt="Prisming"><div class="title">זיהוי גובה במשולש</div><button class="reset" id="reset">התחלה מחדש</button></header><main class="layout"><section class="card board"><svg id="svg" viewBox="0 0 760 560" aria-label="תרגיל זיהוי גובה"></svg></section><aside class="card panel"><h2>איזה קו הוא הגובה?</h2><p>בכל סרטוט מופיעים כמה קווים. לחצו על הקו שהוא <b>הגובה</b> המבוקש. לכל תרגיל יש שני ניסיונות.</p>
+<div class="score"><div class="scoreTop"><div class="chip"><img src="assets/icons/star_circle.svg" alt=""><span><span class="lbl">תרגיל</span><span class="val"><span id="qnum">1</span><small> מתוך <span id="qtotal">10</span></small></span></span></div><div class="chip streak" title="מספר התשובות הנכונות ברצף. טעות מאפסת את הרצף."><img src="assets/icons/streak_flame_circle.svg" alt=""><span><span class="lbl">רצף</span><span class="val" id="streakNum">0</span></span></div></div><div class="dots" id="dots" aria-hidden="true"></div><div class="scoreLine" id="scoreLine"></div><div class="legend"><i style="background:#6db580"></i>נכון מיד <i style="background:#e7b976"></i>תוקן בניסיון השני <i style="background:#e5a3a3"></i>לא נפתר</div></div>
+<div class="task" id="task"></div><div class="feedback" id="feedback" role="status" aria-live="polite">בחרו את הקו המתאים.</div><button class="next" id="next">לתרגיל הבא ←</button>
+<div class="toolrow"><button class="toolbtn" id="reminderBtn" type="button" aria-expanded="false"><img src="assets/icons/instructions_circle.svg" alt="">תזכורת: מהו גובה?</button><button class="toolbtn" id="hintBtn" type="button" aria-expanded="false"><img src="assets/icons/hint_circle.svg" alt="">רמז</button><button class="toolbtn" id="protractorToggle" type="button" aria-pressed="false">הציגו מד זווית</button></div>
+<div class="reminder" id="reminder"><b>גובה במשולש</b> הוא קטע שיוצא מקודקוד ומאונך לצלע שמולו או להמשך שלה.</div><div class="reminder" id="hint"><b>שימו לב:</b> לפעמים הגובה נמצא בתוך המשולש, לפעמים מחוץ לו (אל המשך הצלע), ובמשולש ישר זווית אחת מצלעות המשולש יכולה להיות הגובה.<br>בדקו שני דברים: האם הקו יוצא מהקודקוד המבוקש? האם במקום שבו הוא פוגש את הצלע שמולו (או את המשכה) מסומנת זווית ישרה?</div></aside></main></div><script>
+const svg=document.getElementById('svg'),taskEl=document.getElementById('task'),fb=document.getElementById('feedback'),next=document.getElementById('next');
 const protractorToggle=document.getElementById('protractorToggle');let protractorVisible=false,protractorPos={x:380,y:290},protractorAngle=0;
-const streakEl=document.getElementById('streak');let mistakes=0,streak=0,bestStreak=0,firstTryCorrect=0,answered=0;
+let questions=[],idx=0,score=0,locked=false,mistakes=0,streak=0,bestStreak=0,results=[];
 for(const name of ['reminder','hint']){let b=document.getElementById(name+'Btn'),box=document.getElementById(name);b.onclick=()=>{let open=box.classList.toggle('show');b.setAttribute('aria-expanded',String(open))}}
-const NS='http://www.w3.org/2000/svg'; const V={A:'A',B:'B',C:'C'};
-// מאגר התרגילים נבנה מ-50 תצורות שונות של משולשים.
-// בכל הפעלה נבחרים 10 תרגילים בתמהיל קבוע של רמות קושי.
-const COLORS=['#2f80c0','#e39a35','#8b5fbf','#2a9d8f','#d95f59'];
+const NS='http://www.w3.org/2000/svg';
+const m=s=>`<bdi dir="ltr">${s}</bdi>`;
 
 function seededRandom(seed){let x=Math.sin(seed*999.91)*43758.5453;return x-Math.floor(x)}
 function rotatePoint(p,c,a){let s=Math.sin(a),co=Math.cos(a),x=p.x-c.x,y=p.y-c.y;return{x:c.x+x*co-y*s,y:c.y+x*s+y*co}}
@@ -19,17 +32,25 @@ function add(a,b){return{x:a.x+b.x,y:a.y+b.y}}
 function sub(a,b){return{x:a.x-b.x,y:a.y-b.y}}
 function mul(a,k){return{x:a.x*k,y:a.y*k}}
 function dot(a,b){return a.x*b.x+a.y*b.y}
+function cross(a,b){return a.x*b.y-a.y*b.x}
 function len(a){return Math.hypot(a.x,a.y)}
 function unit(a){let L=len(a)||1;return{x:a.x/L,y:a.y/L}}
 function midpoint(a,b){return{x:(a.x+b.x)/2,y:(a.y+b.y)/2}}
+function addPoint(a,d,t){return{x:a.x+d.x*t,y:a.y+d.y*t}}
 function project(p,a,b){let ab=sub(b,a),den=dot(ab,ab)||1,t=dot(sub(p,a),ab)/den;return{p:add(a,mul(ab,t)),t}}
-function bisectorFoot(v,a,b){let va=len(sub(a,v)),vb=len(sub(b,v)),den=va+vb||1;return{x:(vb*a.x+va*b.x)/den,y:(vb*a.y+va*b.y)/den}}
+function segDist(p,a,b){let pr=project(p,a,b),t=clamp(pr.t,0,1);return len(sub(p,addPoint(a,sub(b,a),t)))}
+// חיתוך קרן F+s·n עם הקטע A→B; מחזיר s, k (מיקום יחסי על AB) ואת הנקודה.
+function raySeg(F,n,A,B){let d=sub(B,A),den=cross(n,d);if(Math.abs(den)<1e-9)return null;let AF=sub(A,F),s=cross(AF,d)/den,k=cross(AF,n)/den;return s>1&&k>=0&&k<=1?{s,k,p:addPoint(A,d,k)}:null}
+function lineAngle(a,b){let x=Math.acos(clamp(Math.abs(dot(unit(a),unit(b))),0,1))*180/Math.PI;return x}
 function el(tag,attrs={}){let n=document.createElementNS(NS,tag);for(let [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n}
+function opposite(v){return v==='A'?['B','C']:v==='B'?['A','C']:['A','B']}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
 function makeTemplate(seed,type){
-  // בסיסים שונים לפי סוג, ולאחר מכן שינוי גודל/הטיה דטרמיניסטיים.
   let bases={
     acute:{A:{x:150,y:430},B:{x:610,y:430},C:{x:350,y:120}},
     acute2:{A:{x:155,y:440},B:{x:610,y:395},C:{x:305,y:105}},
+    iso:{A:{x:165,y:435},B:{x:595,y:435},C:{x:380,y:105}},
     obtuseL:{A:{x:170,y:430},B:{x:600,y:420},C:{x:80,y:145}},
     obtuseR:{A:{x:160,y:430},B:{x:590,y:425},C:{x:685,y:155}},
     rightL:{A:{x:175,y:430},B:{x:610,y:430},C:{x:175,y:120}},
@@ -38,107 +59,152 @@ function makeTemplate(seed,type){
   };
   let b=bases[type],P={A:{...b.A},B:{...b.B},C:{...b.C}};
   let cx=(P.A.x+P.B.x+P.C.x)/3,cy=(P.A.y+P.B.y+P.C.y)/3,c={x:cx,y:cy};
-  let sx=.88+seededRandom(seed+1)*.18,sy=.88+seededRandom(seed+2)*.16;
+  // במשולש שווה שוקיים קנה מידה אחיד, כדי לשמור על השוקיים שוות.
+  let sx=.88+seededRandom(seed+1)*.18,sy=type==='iso'?sx:.88+seededRandom(seed+2)*.16;
   for(let k of ['A','B','C']){P[k].x=cx+(P[k].x-cx)*sx;P[k].y=cy+(P[k].y-cy)*sy}
-  let ang=(seededRandom(seed+3)-.5)*.18;
+  let ang=(seededRandom(seed+3)-.5)*(type==='iso'?.5:.18);
   for(let k of ['A','B','C'])P[k]=rotatePoint(P[k],c,ang);
-  // הזזה קלה, תוך שמירה על מרווחים מהשוליים.
   let dx=(seededRandom(seed+4)-.5)*45,dy=(seededRandom(seed+5)-.5)*25;
-  for(let k of ['A','B','C']){P[k].x=clamp(P[k].x+dx,75,690);P[k].y=clamp(P[k].y+dy,70,490)}
+  for(let k of ['A','B','C']){P[k].x=P[k].x+dx;P[k].y=P[k].y+dy}
+  if(['A','B','C'].some(k=>P[k].x<75||P[k].x>690||P[k].y<70||P[k].y>490))return null;
   return P;
 }
-
 function rightVertex(P){for(let v of ['A','B','C']){let [u,w]=opposite(v),a=sub(P[u],P[v]),b=sub(P[w],P[v]);if(Math.abs(dot(a,b)/(len(a)*len(b)))<.015)return v}return null}
 function classifyQuestion(P,v){let [u,w]=opposite(v),O=project(P[v],P[u],P[w]);let r=rightVertex(P);if(r)return v===r?'hypotenuseAltitude':'sideAltitude';return O.t<-.02||O.t>1.02?'external':'internal'}
 function insideBoard(p){return p.x>=55&&p.x<=705&&p.y>=55&&p.y<=505}
-function angleBetween(a,b){return Math.acos(clamp(dot(a,b)/(len(a)*len(b)),-1,1))*180/Math.PI}
-function makeCandidates(q,count){
+
+/* בניית הקווים לשאלה. recipe היא רשימת סוגי מסיחים; פריט שהוא מערך = חלופות לפי הסדר.
+   סוגי המסיחים:
+   notPerp    – מהקודקוד המבוקש אל הצלע שמולו, לא מאונך.
+   toExt      – מהקודקוד המבוקש אל המשך הצלע שמולו, לא מאונך.
+   otherAlt   – גובה אמיתי, אבל מקודקוד אחר (מאונך, עם סימון זווית ישרה).
+   otherMedian– תיכון מקודקוד אחר.
+   notVertex  – אנך אמיתי לצלע המבוקשת, שאינו יוצא מקודקוד (מסתיים על צלע אחרת). */
+function makeCandidates(q,recipe){
  let P=q.P,v=q.v,[u,w]=opposite(v),O=project(P[v],P[u],P[w]).p,side=sub(P[w],P[u]);
  if(!insideBoard(O)||len(sub(P[v],O))<85)return null;
- let result=[{a:P[v],p:O,baseA:P[u],baseB:P[w],correct:true,reason:'correct'}];
- function add(a,p,reason,baseA,baseB){
-  if(Math.abs(dot(unit(sub(a,p)),unit(sub(baseB,baseA))))<.12)return false;
+ let result=[{a:P[v],p:O,baseA:P[u],baseB:P[w],correct:true,perp:true,reason:'correct'}];
+ function push(a,p,reason,baseA,baseB,perp,extra={}){
+  let ang=lineAngle(sub(a,p),sub(baseB,baseA));
+  if(!perp&&(ang>78||ang<18))return false;            // מסיח לא־מאונך: רחוק בבירור מ־90° ולא כמעט מקביל
   if(!insideBoard(a)||!insideBoard(p)||len(sub(a,p))<90)return false;
-  if(result.some(z=>len(sub(z.a,a))<20&&angleBetween(sub(z.p,z.a),sub(p,a))<13))return false;
-  if(result.some(z=>len(sub(z.p,p))<38))return false;
-  result.push({a,p,baseA,baseB,correct:false,reason});return true;
+  for(let z of result){
+   if(len(sub(z.p,p))<40)return false;                 // רגלי הקווים לא צמודות
+   if(len(sub(z.a,a))<20&&lineAngle(sub(z.p,z.a),sub(p,a))<13)return false;
+   if(lineAngle(sub(z.p,z.a),sub(p,a))<10&&segDist(midpoint(a,p),z.a,z.p)<16)return false; // לא חופף לקו קיים
+  }
+  result.push({a,p,baseA,baseB,correct:false,perp:!!perp,reason,...extra});return true;
  }
- // קו מתחרה מאותו קודקוד אל הצלע המבוקשת, בזווית שונה בבירור.
- for(let t of [.18,.82,.35,.65,.5]){let p=addPoint(P[u],side,t);if(add(P[v],p,'notPerpendicular',P[u],P[w]))break}
- if(result.length<2)return null;
- if(count>=3){
-  // תיכון מקודקוד אחר: קו גאומטרי סביר, אך אינו הגובה שהתבקש.
-  let options=[[P[u],midpoint(P[v],P[w]),P[v],P[w]],[P[w],midpoint(P[v],P[u]),P[v],P[u]]];
-  if(!options.some(([start,foot,baseA,baseB])=>add(start,foot,'otherVertex',baseA,baseB)))return null;
- }
- if(count>=4){
-  // קטע פנימי בין שתי צלעות; אף אחד מקצותיו אינו קודקוד.
-  let opts=[[.32,.66],[.46,.78],[.62,.38]];
-  if(!opts.some(([a,b])=>add(addPoint(P[v],sub(P[u],P[v]),a),addPoint(P[u],side,b),'notVertex',P[u],P[w])))return null;
- }
- return result.length===count?result:null;
+ const makers={
+  notPerp(){for(let t of shuffle([.12,.25,.38,.5,.62,.75,.88]))if(push(P[v],addPoint(P[u],side,t),'notPerpendicular',P[u],P[w]))return true;return false},
+  toExt(){for(let t of shuffle([-.42,-.32,-.22,1.22,1.32,1.42]))if(push(P[v],addPoint(P[u],side,t),'toExtension',P[u],P[w]))return true;return false},
+  otherAlt(){for(let s of shuffle([u,w])){let [x,y]=opposite(s),pr=project(P[s],P[x],P[y]);if(len(sub(pr.p,P[x]))<25||len(sub(pr.p,P[y]))<25)continue;if(push(P[s],pr.p,'otherAltitude',P[x],P[y],true,{from:s}))return true}return false},
+  otherMedian(){for(let s of shuffle([u,w])){let [x,y]=opposite(s);if(push(P[s],midpoint(P[x],P[y]),'otherVertex',P[x],P[y],false,{from:s}))return true}return false},
+  notVertex(){let n=unit({x:-side.y,y:side.x});if(dot(n,sub(P[v],P[u]))<0)n=mul(n,-1);
+   for(let t of shuffle([.2,.32,.44,.56,.68,.8])){let F=addPoint(P[u],side,t);if(len(sub(F,O))<55)continue;let hit=null;
+    for(let x of [u,w]){let h=raySeg(F,n,P[v],P[x]);if(h&&(!hit||h.s<hit.s))hit=h}
+    if(!hit||hit.k<.12||hit.k>.9)continue;
+    if(push(hit.p,F,'notVertex',P[u],P[w],true,{freeStart:true}))return true}
+   return false}
+ };
+ for(let item of recipe){let opts=Array.isArray(item)?item:[item];if(!opts.some(k=>makers[k]()))return null}
+ return result;
 }
-function addPoint(a,d,t){return{x:a.x+d.x*t,y:a.y+d.y*t}}
 function buildQuestionPool(){
  const specs=[];
  for(let i=0;i<22;i++)specs.push({type:i%2?'acute':'acute2',seed:100+i});
+ for(let i=0;i<10;i++)specs.push({type:'iso',seed:500+i});
  for(let i=0;i<8;i++)specs.push({type:'obtuseL',seed:200+i});
  for(let i=0;i<8;i++)specs.push({type:'obtuseR',seed:220+i});
  for(let i=0;i<4;i++)specs.push({type:'rightL',seed:300+i});
  for(let i=0;i<4;i++)specs.push({type:'rightR',seed:320+i});
  for(let i=0;i<4;i++)specs.push({type:'skinny',seed:400+i});
  let pool=[];
- specs.forEach((sp,ti)=>{let P=makeTemplate(sp.seed,sp.type);for(let v of ['A','B','C']){
-  let q={P,v,kind:classifyQuestion(P,v),templateId:ti};
-  // כל שאלה במאגר נבדקת עם ארבעה קווים; בהמשך ניתן להציג רק שניים או שלושה.
-  if(makeCandidates(q,4))pool.push(q);
+ specs.forEach((sp,ti)=>{let P=makeTemplate(sp.seed,sp.type);if(!P)return;for(let v of ['A','B','C']){
+  let q={P,v,type:sp.type,kind:classifyQuestion(P,v),templateId:ti};
+  if(makeCandidates(q,[]))pool.push(q);
  }});
  return pool;
 }
 const QUESTION_POOL=buildQuestionPool();
-function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function takeUnique(arr,n,used){let out=[];for(let q of shuffle(arr)){if(used.has(q.templateId))continue;used.add(q.templateId);out.push(q);if(out.length===n)break}return out}
+/* סולם הקושי (לפי הערות הבודקת):
+   בסיס   – 2 קווים, ואחר כך 3 קווים, כולם מהקודקוד המבוקש (כולל משולש שווה שוקיים).
+   בינוני – קווים מכמה קודקודים, ואנך שאינו יוצא מקודקוד.
+   אתגר   – משולש קהה זווית, ומשולש ישר זווית (גובה שהוא ניצב, גובה ליתר). */
+const SLOTS=[
+ {kinds:['internal'],types:['acute','acute2'],recipe:['notPerp'],level:'בסיס'},
+ {kinds:['internal'],types:['iso','acute','acute2'],recipe:['notPerp'],level:'בסיס'},
+ {kinds:['internal'],types:['acute','acute2','skinny'],recipe:['notPerp','toExt'],level:'בסיס'},
+ {kinds:['internal'],types:['iso'],recipe:['notPerp',['toExt','notPerp']],level:'בסיס'},
+ {kinds:['internal'],recipe:['notPerp',['otherAlt','otherMedian'],['toExt','notPerp']],level:'בינוני'},
+ {kinds:['internal'],recipe:['otherAlt',['toExt','notPerp'],['otherMedian','notPerp']],level:'בינוני'},
+ {kinds:['internal'],recipe:['notVertex','notPerp',['otherAlt','otherMedian','toExt']],level:'בינוני'},
+ {kinds:['external'],recipe:['toExt','notPerp',['otherAlt','otherMedian','notVertex']],level:'אתגר'},
+ {kinds:['sideAltitude'],recipe:['notPerp',['otherAlt','otherMedian'],['notVertex','toExt','notPerp']],level:'אתגר'},
+ {kinds:['hypotenuseAltitude'],recipe:['notPerp',['notVertex','toExt'],['otherMedian','notPerp']],level:'אתגר'}
+];
 function makeBank(){
- let used=new Set(),internal=QUESTION_POOL.filter(q=>q.kind==='internal'),external=QUESTION_POOL.filter(q=>q.kind==='external'),side=QUESTION_POOL.filter(q=>q.kind==='sideAltitude'),hyp=QUESTION_POOL.filter(q=>q.kind==='hypotenuseAltitude');
- let group=[...takeUnique(internal,4,used),...takeUnique(internal,2,used),...takeUnique(external,1,used),...takeUnique(side,1,used),...takeUnique(hyp,1,used),...takeUnique(external,1,used)];
- if(group.length<10)group.push(...takeUnique(QUESTION_POOL,10-group.length,used));
- // בסיס: שני קווים; בינוני: שלושה; אתגר: ארבעה ומסיחים מסוגים שונים.
- return [...group.slice(0,4),...shuffle(group.slice(4,8)),...shuffle(group.slice(8,10))].map((q,i)=>({...q,level:i<4?'בסיס':i<8?'בינוני':'אתגר',count:i<4?2:i<8?3:4}));
+ let used=new Set(),out=[];
+ for(let slot of SLOTS){
+  let pool=shuffle(QUESTION_POOL.filter(q=>slot.kinds.includes(q.kind)&&(!slot.types||slot.types.includes(q.type))));
+  let order=[...pool.filter(q=>!used.has(q.templateId)),...pool.filter(q=>used.has(q.templateId))];
+  for(let q of order){let c=makeCandidates(q,slot.recipe);if(c){used.add(q.templateId);out.push({...q,level:slot.level,candidates:shuffle(c)});break}}
+ }
+ return [...out.slice(0,4),...shuffle(out.slice(4,7)),...shuffle(out.slice(7))];
 }
-function opposite(v){return v==='A'?['B','C']:v==='B'?['A','C']:['A','B']}
+
+function updateScore(){
+ const n=questions.length,answered=results.length;
+ document.getElementById('qnum').textContent=Math.min(idx+1,n);document.getElementById('qtotal').textContent=n;
+ document.getElementById('streakNum').textContent=streak;
+ const dots=document.getElementById('dots');dots.innerHTML='';
+ for(let i=0;i<n;i++){let d=document.createElement('span');d.className='dot'+(results[i]?' '+results[i]:i===idx?' now':'');dots.append(d)}
+ const first=results.filter(r=>r==='first').length;
+ document.getElementById('scoreLine').innerHTML=answered?`נכון בניסיון הראשון: <b>${first}</b> מתוך ${answered} שנענו עד כה`:'עדיין לא נענו שאלות';
+}
 function render(){
- locked=false;mistakes=0;next.style.display='none';fb.className='feedback';fb.textContent='בחרו את הקו המתאים. לכל שאלה שני ניסיונות.';svg.innerHTML='';
- let q=questions[idx],P=q.P,v=q.v,[u,w]=opposite(v),O=project(P[v],P[u],P[w]),M=midpoint(P[u],P[w]),D=bisectorFoot(P[v],P[u],P[w]);
- taskEl.innerHTML=`בחרו את <b>הגובה היוצא מהקודקוד <span dir="ltr">${v}</span></b><br>אל הצלע <b><span dir="ltr">${u}${w}</span></b> או אל המשכה.`;
- prog.textContent=`◈ תרגיל ${idx+1} מתוך ${questions.length} · רמת ${q.level}`;streakEl.textContent=`🔥 רצף תשובות נכונות: ${streak} · נענו ${answered} מתוך ${questions.length}`;bar.style.width=`${answered/questions.length*100}%`;
- if(O.t<0||O.t>1){let endpoint=O.t<0?P[u]:P[w],d=unit(sub(O.p,endpoint)),end=add(O.p,mul(d,18));svg.append(el('line',{x1:endpoint.x,y1:endpoint.y,x2:end.x,y2:end.y,class:'extension'}))}
+ locked=false;mistakes=0;next.style.display='none';fb.className='feedback';fb.textContent='בחרו את הקו המתאים.';svg.innerHTML='';
+ let q=questions[idx],P=q.P,v=q.v,[u,w]=opposite(v);
+ taskEl.innerHTML=`בחרו את <b>הגובה</b> <b class="nw">מהקודקוד ${m(v)}</b><br><span class="nw">אל הצלע <b>${m(u+w)}</b> או אל המשכה.</span>`;
+ updateScore();
+ // המשך צלע (מקווקו) לכל קו שרגלו נמצאת מחוץ לצלע – לא רק לגובה, כדי שההמשך לא יסגיר את התשובה.
+ for(let c of q.candidates){let t=project(c.p,c.baseA,c.baseB).t;if(t<-.01||t>1.01){let endpoint=t<0?c.baseA:c.baseB,d=unit(sub(c.p,endpoint)),end=add(c.p,mul(d,18));svg.append(el('line',{x1:endpoint.x,y1:endpoint.y,x2:end.x,y2:end.y,class:'extension'}))}}
  svg.append(el('polygon',{points:`${P.A.x},${P.A.y} ${P.B.x},${P.B.y} ${P.C.x},${P.C.y}`,class:'tri'}));
- let candidates=shuffle(makeCandidates(q,q.count));
- if(!candidates)throw new Error('Invalid question generated');
+ let r=rightVertex(P);if(r){let [a,b]=opposite(r),da=unit(sub(P[a],P[r])),db=unit(sub(P[b],P[r])),s=20,p1=add(P[r],mul(da,s)),p3=add(P[r],mul(db,s)),p2=add(p1,mul(db,s));svg.append(el('path',{d:`M ${p1.x} ${p1.y} L ${p2.x} ${p2.y} L ${p3.x} ${p3.y}`,class:'triRight'}))}
  const colors=['#2f80c0','#e39a35','#8b5fbf','#2a9d8f'];
- candidates.forEach((c,i)=>{let g=el('g'),col=colors[i%colors.length];let l=el('line',{x1:c.a.x,y1:c.a.y,x2:c.p.x,y2:c.p.y,class:'candidate',stroke:col}),hit=el('line',{x1:c.a.x,y1:c.a.y,x2:c.p.x,y2:c.p.y,class:'hitline'}),ep=el('circle',{cx:c.p.x,cy:c.p.y,r:6,class:'endpoint',fill:col});g.append(l,hit,ep);g.append(angleMark(c,col));g.__correct=c.correct;g.addEventListener('click',()=>choose(g,c,q));svg.append(g)});
+ q.candidates.forEach((c,i)=>{let g=el('g',{tabindex:0,role:'button','aria-label':`קו ${i+1}`}),col=colors[i%colors.length];let l=el('line',{x1:c.a.x,y1:c.a.y,x2:c.p.x,y2:c.p.y,class:'candidate',stroke:col}),hit=el('line',{x1:c.a.x,y1:c.a.y,x2:c.p.x,y2:c.p.y,class:'hitline'}),ep=el('circle',{cx:c.p.x,cy:c.p.y,r:6,class:'endpoint',fill:col});g.append(l,hit,ep);if(c.freeStart)g.append(el('circle',{cx:c.a.x,cy:c.a.y,r:6,class:'endpoint',fill:col}));g.append(angleMark(c,col));g.__correct=c.correct;g.addEventListener('click',()=>choose(g,c,q));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(g,c,q)}});svg.append(g)});
  ['A','B','C'].forEach(k=>{svg.append(el('circle',{cx:P[k].x,cy:P[k].y,r:8,class:'vertex'}));let off=k==='C'?[0,-20]:k==='A'?[-14,-12]:[14,-12],t=el('text',{x:P[k].x+off[0],y:P[k].y+off[1],class:'vlab'});t.textContent=k;svg.append(t)});
  if(protractorVisible)drawProtractor();
 }
-function finishAnswer(correct,q){locked=true;answered++;bar.style.width=`${answered/questions.length*100}%`;streakEl.textContent=`🔥 רצף תשובות נכונות: ${streak} · נענו ${answered} מתוך ${questions.length}`;next.style.display='block';next.textContent=idx===questions.length-1?'לסיכום התרגול':'לתרגיל הבא'}
+function finishAnswer(result){locked=true;results[idx]=result;updateScore();next.style.display='block';next.textContent=idx===questions.length-1?'לסיכום התרגול ←':'לתרגיל הבא ←';next.focus({preventScroll:true})}
+function wrongReason(c,q){let [u,w]=opposite(q.v),side=m(u+w),V=m(q.v);
+ switch(c.reason){
+  case 'otherAltitude':return `זה אכן גובה במשולש, אבל הוא יוצא מהקודקוד ${m(c.from)}. חפשו את הגובה שיוצא מהקודקוד ${V}.`;
+  case 'otherVertex':return `הקו יוצא מהקודקוד ${m(c.from)} ולא מהקודקוד המבוקש ${V}.`;
+  case 'notVertex':return `הקו מאונך לצלע ${side}, אבל אינו יוצא מקודקוד של המשולש.`;
+  case 'toExtension':return `הקו יוצא מהקודקוד ${V} אל המשך הצלע ${side}, אבל אינו מאונך לה.`;
+  default:return `הקו יוצא מהקודקוד ${V}, אבל אינו מאונך לצלע ${side} – הזווית שנוצרת איננה ישרה.`;
+ }}
 function choose(g,c,q){if(locked)return;let line=g.querySelector('.candidate');
- if(!c.correct){mistakes++;streak=0;line.classList.add('wrong');let reason=c.reason==='otherVertex'?'הקו יוצא מקודקוד אחר. חפשו קו שיוצא מהקודקוד המבוקש.':c.reason==='notVertex'?'הקו מאונך לצלע, אבל אינו יוצא מקודקוד המשולש.':'הקו יוצא מהקודקוד המבוקש, אך אינו מאונך לצלע שמולו. נסו למדוד.';fb.className='feedback bad';fb.textContent=mistakes===1?`${reason} נותר ניסיון אחד.`:`${reason} שני הניסיונות הסתיימו. הקו הנכון סומן בירוק.`;
- if(mistakes===2){let right=svg.querySelectorAll('.candidate');for(let candidate of right){if(candidate.parentNode.__correct)candidate.classList.add('correct')}finishAnswer(false,q)}else setTimeout(()=>line.classList.remove('wrong'),850);return}
- line.classList.add('correct');if(mistakes===0){score++;firstTryCorrect++;streak++;bestStreak=Math.max(bestStreak,streak)}else{streak++;bestStreak=Math.max(bestStreak,streak)}
- fb.className='feedback good';fb.textContent=q.kind==='sideAltitude'?'נכון! במשולש ישר זווית הניצב הוא גובה לניצב השני.':q.kind==='hypotenuseAltitude'?'נכון! הגובה מהקודקוד הישר מאונך ליתר.':q.kind==='external'?'נכון! הגובה מאונך להמשך הצלע שמול הקודקוד.':'נכון! הקו יוצא מהקודקוד המבוקש ומאונך לצלע שמולו.';
- finishAnswer(true,q)
+ if(!c.correct){if(line.classList.contains('tried'))return;mistakes++;streak=0;line.classList.add('wrong','tried');fb.className='feedback bad';
+  fb.innerHTML=mistakes===1?`${wrongReason(c,q)}<br>נותר ניסיון אחד.`:`${wrongReason(c,q)}<br>שני הניסיונות הסתיימו. הגובה המבוקש סומן בירוק.`;
+  if(mistakes===2){for(let cand of svg.querySelectorAll('.candidate'))if(cand.parentNode.__correct)cand.classList.add('correct');finishAnswer('miss')}else setTimeout(()=>line.classList.remove('wrong'),850);return}
+ line.classList.add('correct');if(mistakes===0)score++;streak++;bestStreak=Math.max(bestStreak,streak);
+ fb.className='feedback good';fb.textContent=q.kind==='sideAltitude'?'נכון! זה משולש ישר זווית, ולכן הניצב הוא הגובה לניצב השני.':q.kind==='hypotenuseAltitude'?'נכון! הגובה יוצא מקודקוד הזווית הישרה ומאונך ליתר.':q.kind==='external'?'נכון! הגובה יוצא מהקודקוד ומאונך להמשך הצלע שמולו.':'נכון! הקו יוצא מהקודקוד המבוקש ומאונך לצלע שמולו.';
+ finishAnswer(mistakes===0?'first':'second')
 }
 function angleMark(c,color){
  const F=c.p,toward=unit(sub(c.a,F));
  const rays=[sub(c.baseA,F),sub(c.baseB,F)].filter(v=>len(v)>1);
  let side=unit(rays.sort((a,b)=>dot(unit(b),toward)-dot(unit(a),toward))[0]);
  const r=19,scale=v=>add(F,mul(v,r));
- if(c.correct){
+ if(c.perp){
+  // קו מאונך – סימון זווית ישרה (בצבע הקו). גם מסיחים מאונכים מקבלים סימון זה.
   let p1=scale(toward),p2=add(p1,mul(side,r)),p3=scale(side);
   return el('path',{d:`M ${p1.x} ${p1.y} L ${p2.x} ${p2.y} L ${p3.x} ${p3.y}`,class:'angleMark',stroke:color});
  }
- let a=scale(toward),b=scale(side),cross=toward.x*side.y-toward.y*side.x;
- return el('path',{d:`M ${a.x} ${a.y} A ${r} ${r} 0 0 ${cross>=0?1:0} ${b.x} ${b.y}`,class:'angleMark',stroke:color});
+ let a=scale(toward),b=scale(side),cr=toward.x*side.y-toward.y*side.x;
+ return el('path',{d:`M ${a.x} ${a.y} A ${r} ${r} 0 0 ${cr>=0?1:0} ${b.x} ${b.y}`,class:'angleMark',stroke:color});
 }
 function svgPoint(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
 function drawProtractor(){
@@ -158,6 +224,34 @@ function drawProtractor(){
  const end=()=>{mode=null;group.classList.remove('dragging')};group.addEventListener('pointerup',end);group.addEventListener('pointercancel',end);
 }
 protractorToggle.onclick=()=>{protractorVisible=!protractorVisible;protractorToggle.setAttribute('aria-pressed',String(protractorVisible));protractorToggle.textContent=protractorVisible?'הסתירו מד זווית':'הציגו מד זווית';if(protractorVisible)drawProtractor();else svg.querySelector('.protractor')?.remove()};
-function showFinish(){svg.innerHTML='';svg.style.display='none';let box=document.createElement('div');box.className='finish';box.innerHTML=`<h2>🏆 סיימתם את התרגול</h2><p>עניתם נכון בניסיון הראשון על ${score} מתוך ${questions.length} שאלות</p><p>הרצף הארוך ביותר: ${bestStreak}</p><button id="again" class="again" type="button">התחלה מחדש</button>`;document.querySelector('.board').append(box);document.getElementById('again').onclick=start;taskEl.innerHTML='<b>סיכום התרגול</b>';fb.className='feedback good';fb.textContent=`תשובות נכונות בניסיון הראשון: ${score} מתוך ${questions.length}. תיקון בניסיון שני מאפשר למידה, אך אינו מוסיף נקודה לציון.`;next.style.display='none';bar.style.width='100%';prog.textContent='◈ התרגול הושלם';streakEl.textContent=`🔥 הרצף הארוך ביותר: ${bestStreak}`}
-next.onclick=()=>{if(idx<questions.length-1){idx++;render()}else showFinish()};document.getElementById('reset').onclick=start;function start(){document.querySelector('.finish')?.remove();svg.style.display='block';questions=makeBank();idx=0;score=0;streak=0;bestStreak=0;firstTryCorrect=0;answered=0;render()}start();
+function showFinish(){svg.innerHTML='';svg.style.display='none';const n=questions.length,second=results.filter(r=>r==='second').length;let box=document.createElement('div');box.className='finish';
+ box.innerHTML=`<img class="trophy" src="assets/icons/trophy_circle.svg" alt=""><h2>סיימתם את התרגול!</h2><p>עניתם נכון בניסיון הראשון על <b>${score}</b> מתוך ${n} שאלות</p>${second?`<p style="font-size:20px">תיקנתם בניסיון השני ${second} שאלות</p>`:''}<div class="grade">ציון: ${Math.round(score/n*100)}</div><p style="font-size:20px">הרצף הארוך ביותר: ${bestStreak}</p><label>השם שלי (לא חובה): <input id="studentName" type="text" maxlength="30" autocomplete="off"></label><div class="btns"><button id="cert" type="button">להורדת תעודה למחשב</button><button id="again" class="again" type="button">התחלה מחדש</button></div>`;
+ document.querySelector('.board').append(box);document.getElementById('again').onclick=start;document.getElementById('cert').onclick=downloadCertificate;
+ taskEl.innerHTML='<b>סיכום התרגול</b>';fb.className='feedback good';fb.textContent=`תשובות נכונות בניסיון הראשון: ${score} מתוך ${n}. תיקון בניסיון השני עוזר ללמוד, אך אינו מוסיף נקודה לציון.`;next.style.display='none';idx=n;updateScore()}
+function loadImg(src){return new Promise(r=>{let i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
+function drawCert(name,logo,trophy){
+ const W=1400,H=990,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d'),n=questions.length;
+ x.fillStyle='#faf9f5';x.fillRect(0,0,W,H);x.fillStyle='#fff';x.strokeStyle='#832058';x.lineWidth=6;x.beginPath();x.roundRect(40,40,W-80,H-80,30);x.fill();x.stroke();
+ x.strokeStyle='#e7b976';x.lineWidth=2;x.beginPath();x.roundRect(62,62,W-124,H-124,22);x.stroke();
+ if(logo){let h=62,w=logo.width/logo.height*h;x.drawImage(logo,95,92,w,h)}
+ if(trophy)x.drawImage(trophy,W/2-75,110,150,150);
+ x.direction='rtl';x.textAlign='center';x.textBaseline='alphabetic';
+ x.fillStyle='#832058';x.font='700 78px SimplerPro, Arial';x.fillText('תעודת הצלחה',W/2,350);
+ x.fillStyle='#17365e';x.font='600 40px SimplerPro, Arial';x.fillText('זיהוי גובה במשולש',W/2,415);
+ let y=505;if(name){x.font='700 50px SimplerPro, Arial';x.fillText(name,W/2,y);y+=75}
+ x.font='400 40px SimplerPro, Arial';x.fillText(`ענית נכון בניסיון הראשון על ${score} מתוך ${n} שאלות`,W/2,y);y+=95;
+ x.fillStyle='#3f8a55';x.font='700 66px SimplerPro, Arial';x.fillText(`ציון: ${Math.round(score/n*100)}`,W/2,y);y+=70;
+ x.fillStyle='#17365e';x.font='400 32px SimplerPro, Arial';x.fillText(`הרצף הארוך ביותר: ${bestStreak}`,W/2,y);
+ x.fillStyle='#6b7a8a';x.font='400 28px SimplerPro, Arial';x.fillText(new Date().toLocaleDateString('he-IL'),W/2,H-105);
+ return cv;
+}
+async function downloadCertificate(){
+ const name=(document.getElementById('studentName')?.value||'').trim();
+ try{await Promise.all([document.fonts.load('700 40px SimplerPro'),document.fonts.load('600 40px SimplerPro'),document.fonts.load('400 40px SimplerPro')])}catch(e){}
+ const [logo,trophy]=await Promise.all([loadImg('assets/prisming-logo.png'),loadImg('assets/icons/trophy_circle.svg')]);
+ let url;try{url=drawCert(name,logo,trophy).toDataURL('image/png')}catch(e){url=drawCert(name,null,null).toDataURL('image/png')}
+ const a=document.createElement('a');a.href=url;a.download='תעודה - זיהוי גובה במשולש.png';document.body.append(a);a.click();a.remove();
+}
+next.onclick=()=>{if(idx<questions.length-1){idx++;render()}else showFinish()};document.getElementById('reset').onclick=start;
+function start(){document.querySelector('.finish')?.remove();svg.style.display='block';questions=makeBank();idx=0;score=0;streak=0;bestStreak=0;results=[];render()}start();
 </script></body></html>
